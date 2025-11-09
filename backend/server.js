@@ -1,16 +1,22 @@
-const express = require('express')
-const app = express()
-const port = 3000
-const bodyparser=require('body-parser')
-const { MongoClient } = require('mongodb');
-const cors=require('cors')
-require('dotenv').config()
+// load env as early as possible
+require('dotenv').config();
 
-app.use(cors())
-app.use(bodyparser.json())
-const url = 'mongodb://localhost:27017';
-const client = new MongoClient(url);
-const dbName = 'Expense-Manager';
+const express = require('express');
+const app = express();
+const port = process.env.PORT || 3000;
+const bodyparser = require('body-parser');
+const { MongoClient } = require('mongodb');
+const cors = require('cors');
+
+app.use(cors());
+app.use(bodyparser.json());
+
+// Use MONGO_URI from .env (Atlas) or fall back to localhost
+const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017';
+const client = new MongoClient(mongoUri);
+
+// DB name from .env or fallback
+const dbName = process.env.DB_NAME || 'Expense-Manager';
 
 client.connect();
 
